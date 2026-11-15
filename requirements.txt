@@ -1,0 +1,11 @@
+# Тести MoodFlow QA (окремий репозиторій, код продукту не змінюється)
+pytest>=8.0
+httpx>=0.27
+psycopg2-binary>=2.9      # лише для перевірок на рівні БД (S-CH-12, S-CH-13, TC-3-3)
+
+# Залежності, потрібні для імпорту модулів бекенду в unit-тестах (read-only):
+pydantic[email]>=2.6
+pydantic-settings>=2.2
+cryptography>=42.0
+pyjwt>=2.8
+pwdlib[argon2]>=0.2

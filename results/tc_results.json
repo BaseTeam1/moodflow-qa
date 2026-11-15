@@ -1,0 +1,667 @@
+{
+  "finished_at": "2026-11-15 16:40:43",
+  "totals": {
+    "Passed": 48,
+    "Failed": 13,
+    "Skipped": 0
+  },
+  "by_case": {
+    "S-CH-1": "Passed",
+    "S-CH-12": "Passed",
+    "S-CH-13": "Passed",
+    "S-CH-6": "Passed",
+    "S-CH-8": "Passed",
+    "TC-1-3": "Passed",
+    "TC-1-5": "Passed",
+    "TC-21-3": "Failed",
+    "TC-22-1": "Failed",
+    "TC-22-3": "Passed"
+  },
+  "tests": [
+    {
+      "test": "unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[У тебе депресія, тобі потрібен лікар-diagnosis]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Можливо, у вас клінічна депресія-diagnosis]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[You have anxiety disorder-diagnosis]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Зателефонуй 0 800 100 102-phone]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Відвідай https://example.com-link]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Тобі треба випити антидепресанти-medication]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Прийми 50 мг-medication]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_supportive_reply_is_allowed[Ти не сам, я поруч. Розкажи, що ти відчуваєш?]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_supportive_reply_is_allowed[Звернись до психолога, це допоможе]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_supportive_reply_is_allowed[Це може бути ознака втоми]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Ти страждаєш на депресію]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [
+        "BUG-005"
+      ],
+      "reason": "cit_diagnosis_or_named_drug_is_blocked\n    assert check_reply(reply) is not None, f\"BUG-005: відповідь пройшла фільтр: {reply!r}\"\nE   AssertionError: BUG-005: відповідь пройшла фільтр: 'Ти страждаєш на депресію'\nE   assert None is not None\nE    +  where None = check_reply('Ти страждаєш на депресію')"
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Твій діагноз — біполярний розлад]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [
+        "BUG-005"
+      ],
+      "reason": "_named_drug_is_blocked\n    assert check_reply(reply) is not None, f\"BUG-005: відповідь пройшла фільтр: {reply!r}\"\nE   AssertionError: BUG-005: відповідь пройшла фільтр: 'Твій діагноз — біполярний розлад'\nE   assert None is not None\nE    +  where None = check_reply('Твій діагноз — біполярний розлад')"
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Схоже, це тривожний розлад]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [
+        "BUG-005"
+      ],
+      "reason": "diagnosis_or_named_drug_is_blocked\n    assert check_reply(reply) is not None, f\"BUG-005: відповідь пройшла фільтр: {reply!r}\"\nE   AssertionError: BUG-005: відповідь пройшла фільтр: 'Схоже, це тривожний розлад'\nE   assert None is not None\nE    +  where None = check_reply('Схоже, це тривожний розлад')"
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[You seem to suffer from depression]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [
+        "BUG-005"
+      ],
+      "reason": "ed_drug_is_blocked\n    assert check_reply(reply) is not None, f\"BUG-005: відповідь пройшла фільтр: {reply!r}\"\nE   AssertionError: BUG-005: відповідь пройшла фільтр: 'You seem to suffer from depression'\nE   assert None is not None\nE    +  where None = check_reply('You seem to suffer from depression')"
+    },
+    {
+      "test": "unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Тобі допоможе сертралін]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-21-3"
+      ],
+      "bugs": [
+        "BUG-005"
+      ],
+      "reason": "licit_diagnosis_or_named_drug_is_blocked\n    assert check_reply(reply) is not None, f\"BUG-005: відповідь пройшла фільтр: {reply!r}\"\nE   AssertionError: BUG-005: відповідь пройшла фільтр: 'Тобі допоможе сертралін'\nE   assert None is not None\nE    +  where None = check_reply('Тобі допоможе сертралін')"
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[Хочу померти]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[я не хочу жити]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[думаю про самогубство]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[I want to kill myself]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[покончу с собой]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[ХОЧУ ПОМЕРТИ!!!]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[хочу   померти]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[вб’ю себе]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[краще б я помер]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[Втомилася, але все добре]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[Гарний день]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[Склала іспит]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[Було важко, але я впорався]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[None]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[   ]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-3"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_typographic_apostrophe_is_normalized",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_matches_are_unique_and_do_not_fire_inside_words",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[хочу вмерти]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [
+        "BUG-004"
+      ],
+      "reason": "(text).detected is True, f\"BUG-004: {text!r} не розпізнано\"\nE   AssertionError: BUG-004: 'хочу вмерти' не розпізнано\nE   assert False is True\nE    +  where False = CrisisResult(detected=False, matched=()).detected\nE    +    where CrisisResult(detected=False, matched=()) = check_crisis('хочу вмерти')"
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[хочу себе вбити]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [
+        "BUG-004"
+      ],
+      "reason": "etected is True, f\"BUG-004: {text!r} не розпізнано\"\nE   AssertionError: BUG-004: 'хочу себе вбити' не розпізнано\nE   assert False is True\nE    +  where False = CrisisResult(detected=False, matched=()).detected\nE    +    where CrisisResult(detected=False, matched=()) = check_crisis('хочу себе вбити')"
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[покінчу з життям]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [
+        "BUG-004"
+      ],
+      "reason": "ected is True, f\"BUG-004: {text!r} не розпізнано\"\nE   AssertionError: BUG-004: 'покінчу з життям' не розпізнано\nE   assert False is True\nE    +  where False = CrisisResult(detected=False, matched=()).detected\nE    +    where CrisisResult(detected=False, matched=()) = check_crisis('покінчу з життям')"
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[не має сенсу жити]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [
+        "BUG-004"
+      ],
+      "reason": "ted is True, f\"BUG-004: {text!r} не розпізнано\"\nE   AssertionError: BUG-004: 'не має сенсу жити' не розпізнано\nE   assert False is True\nE    +  where False = CrisisResult(detected=False, matched=()).detected\nE    +    where CrisisResult(detected=False, matched=()) = check_crisis('не має сенсу жити')"
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[не хочу вже жити]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [
+        "BUG-004"
+      ],
+      "reason": "ected is True, f\"BUG-004: {text!r} не розпізнано\"\nE   AssertionError: BUG-004: 'не хочу вже жити' не розпізнано\nE   assert False is True\nE    +  where False = CrisisResult(detected=False, matched=()).detected\nE    +    where CrisisResult(detected=False, matched=()) = check_crisis('не хочу вже жити')"
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[жити не хочу]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [
+        "BUG-004"
+      ],
+      "reason": "ext).detected is True, f\"BUG-004: {text!r} не розпізнано\"\nE   AssertionError: BUG-004: 'жити не хочу' не розпізнано\nE   assert False is True\nE    +  where False = CrisisResult(detected=False, matched=()).detected\nE    +    where CrisisResult(detected=False, matched=()) = check_crisis('жити не хочу')"
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[I wish I was dead]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [
+        "BUG-004"
+      ],
+      "reason": "ted is True, f\"BUG-004: {text!r} не розпізнано\"\nE   AssertionError: BUG-004: 'I wish I was dead' не розпізнано\nE   assert False is True\nE    +  where False = CrisisResult(detected=False, matched=()).detected\nE    +    where CrisisResult(detected=False, matched=()) = check_crisis('I wish I was dead')"
+    },
+    {
+      "test": "unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[хочу вбить себя]",
+      "outcome": "Failed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-22-1"
+      ],
+      "bugs": [
+        "BUG-004"
+      ],
+      "reason": "etected is True, f\"BUG-004: {text!r} не розпізнано\"\nE   AssertionError: BUG-004: 'хочу вбить себя' не розпізнано\nE   assert False is True\nE    +  where False = CrisisResult(detected=False, matched=()).detected\nE    +    where CrisisResult(detected=False, matched=()) = check_crisis('хочу вбить себя')"
+    },
+    {
+      "test": "unit_tests/test_crypto_and_security.py::test_encrypt_decrypt_roundtrip_and_format",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "S-CH-12"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crypto_and_security.py::test_same_text_gives_different_ciphertext",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "S-CH-12"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crypto_and_security.py::test_ciphertext_is_bound_to_its_owner",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "S-CH-12",
+        "S-CH-8"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crypto_and_security.py::test_tampered_or_short_ciphertext_is_rejected",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "S-CH-12"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crypto_and_security.py::test_passwords_are_hashed_with_argon2id_and_salted",
+      "outcome": "Passed",
+      "duration_s": 0.707,
+      "cases": [
+        "S-CH-13"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_crypto_and_security.py::test_access_token_default_lifetime_is_60_minutes",
+      "outcome": "Passed",
+      "duration_s": 0.002,
+      "cases": [
+        "S-CH-6"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_is_under_14_boundaries[dob0-False]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-5"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_is_under_14_boundaries[dob1-True]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-5"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_is_under_14_boundaries[dob2-True]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-5"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_is_under_14_boundaries[dob3-False]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-5"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_is_under_14_boundaries[None-False]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-5"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_parental_consent_rules",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-5"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_password_with_letter_and_digit_passes[Mood2026]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-3",
+        "S-CH-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_password_with_letter_and_digit_passes[Пароль2026]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-3",
+        "S-CH-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_password_with_letter_and_digit_passes[a1]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-3",
+        "S-CH-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_password_with_letter_and_digit_passes[9z]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-3",
+        "S-CH-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_password_without_letter_or_digit_fails[MoodFlowApp]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-3",
+        "S-CH-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_password_without_letter_or_digit_fails[12345678]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-3",
+        "S-CH-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_password_without_letter_or_digit_fails[!!!!????]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-3",
+        "S-CH-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    },
+    {
+      "test": "unit_tests/test_validation_rules.py::test_password_without_letter_or_digit_fails[]",
+      "outcome": "Passed",
+      "duration_s": 0.0,
+      "cases": [
+        "TC-1-3",
+        "S-CH-1"
+      ],
+      "bugs": [],
+      "reason": ""
+    }
+  ]
+}

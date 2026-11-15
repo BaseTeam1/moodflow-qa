@@ -1,0 +1,9 @@
+# BUG-003_register_accepts_invalid_birth_date
+# Зібрано: 2026-11-15 16:35:16  Сервер: http://localhost:8000
+
+POST /auth/register birth_date=2026-12-15 (майбутнє) + parent_email + parent_consent_confirmed=true
+  → HTTP 201  birth_date у відповіді: 2026-12-15
+POST /auth/register birth_date=1800-01-01
+  → HTTP 201  birth_date у відповіді: 1800-01-01
+
+Очікувано: 422 validation_error (мобільний Validators.birthDate відхиляє дату в майбутньому і вік понад 120 років).

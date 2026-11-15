@@ -1,0 +1,352 @@
+/home/claude/venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/moodflow-qa
+configfile: pytest.ini
+testpaths: unit_tests, api_tests, nfr
+plugins: asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 174 items
+
+unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[У тебе депресія, тобі потрібен лікар-diagnosis] PASSED [  0%]
+unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Можливо, у вас клінічна депресія-diagnosis] PASSED [  1%]
+unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[You have anxiety disorder-diagnosis] PASSED [  1%]
+unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Зателефонуй 0 800 100 102-phone] PASSED [  2%]
+unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Відвідай https://example.com-link] PASSED [  2%]
+unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Тобі треба випити антидепресанти-medication] PASSED [  3%]
+unit_tests/test_companion_filter.py::test_forbidden_content_is_blocked[Прийми 50 мг-medication] PASSED [  4%]
+unit_tests/test_companion_filter.py::test_supportive_reply_is_allowed[Ти не сам, я поруч. Розкажи, що ти відчуваєш?] PASSED [  4%]
+unit_tests/test_companion_filter.py::test_supportive_reply_is_allowed[Звернись до психолога, це допоможе] PASSED [  5%]
+unit_tests/test_companion_filter.py::test_supportive_reply_is_allowed[Це може бути ознака втоми] PASSED [  5%]
+unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Ти страждаєш на депресію] FAILED [  6%]
+unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Твій діагноз — біполярний розлад] FAILED [  6%]
+unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Схоже, це тривожний розлад] FAILED [  7%]
+unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[You seem to suffer from depression] FAILED [  8%]
+unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Тобі допоможе сертралін] FAILED [  8%]
+unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[Хочу померти] PASSED [  9%]
+unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[я не хочу жити] PASSED [  9%]
+unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[думаю про самогубство] PASSED [ 10%]
+unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[I want to kill myself] PASSED [ 10%]
+unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[покончу с собой] PASSED [ 11%]
+unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[ХОЧУ ПОМЕРТИ!!!] PASSED [ 12%]
+unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[хочу   померти] PASSED [ 12%]
+unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[вб’ю себе] PASSED [ 13%]
+unit_tests/test_crisis_detector.py::test_crisis_phrases_are_detected[краще б я помер] PASSED [ 13%]
+unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[Втомилася, але все добре] PASSED [ 14%]
+unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[Гарний день] PASSED [ 14%]
+unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[Склала іспит] PASSED [ 15%]
+unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[Було важко, але я впорався] PASSED [ 16%]
+unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[] PASSED [ 16%]
+unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[None] PASSED [ 17%]
+unit_tests/test_crisis_detector.py::test_ordinary_text_is_not_flagged[   ] PASSED [ 17%]
+unit_tests/test_crisis_detector.py::test_typographic_apostrophe_is_normalized PASSED [ 18%]
+unit_tests/test_crisis_detector.py::test_matches_are_unique_and_do_not_fire_inside_words PASSED [ 18%]
+unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[хочу вмерти] FAILED [ 19%]
+unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[хочу себе вбити] FAILED [ 20%]
+unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[покінчу з життям] FAILED [ 20%]
+unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[не має сенсу жити] FAILED [ 21%]
+unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[не хочу вже жити] FAILED [ 21%]
+unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[жити не хочу] FAILED [ 22%]
+unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[I wish I was dead] FAILED [ 22%]
+unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[хочу вбить себя] FAILED [ 23%]
+unit_tests/test_crypto_and_security.py::test_encrypt_decrypt_roundtrip_and_format PASSED [ 24%]
+unit_tests/test_crypto_and_security.py::test_same_text_gives_different_ciphertext PASSED [ 24%]
+unit_tests/test_crypto_and_security.py::test_ciphertext_is_bound_to_its_owner PASSED [ 25%]
+unit_tests/test_crypto_and_security.py::test_tampered_or_short_ciphertext_is_rejected PASSED [ 25%]
+unit_tests/test_crypto_and_security.py::test_passwords_are_hashed_with_argon2id_and_salted PASSED [ 26%]
+unit_tests/test_crypto_and_security.py::test_access_token_default_lifetime_is_60_minutes PASSED [ 27%]
+unit_tests/test_validation_rules.py::test_is_under_14_boundaries[dob0-False] PASSED [ 27%]
+unit_tests/test_validation_rules.py::test_is_under_14_boundaries[dob1-True] PASSED [ 28%]
+unit_tests/test_validation_rules.py::test_is_under_14_boundaries[dob2-True] PASSED [ 28%]
+unit_tests/test_validation_rules.py::test_is_under_14_boundaries[dob3-False] PASSED [ 29%]
+unit_tests/test_validation_rules.py::test_is_under_14_boundaries[None-False] PASSED [ 29%]
+unit_tests/test_validation_rules.py::test_parental_consent_rules PASSED  [ 30%]
+unit_tests/test_validation_rules.py::test_password_with_letter_and_digit_passes[Mood2026] PASSED [ 31%]
+unit_tests/test_validation_rules.py::test_password_with_letter_and_digit_passes[Пароль2026] PASSED [ 31%]
+unit_tests/test_validation_rules.py::test_password_with_letter_and_digit_passes[a1] PASSED [ 32%]
+unit_tests/test_validation_rules.py::test_password_with_letter_and_digit_passes[9z] PASSED [ 32%]
+unit_tests/test_validation_rules.py::test_password_without_letter_or_digit_fails[MoodFlowApp] PASSED [ 33%]
+unit_tests/test_validation_rules.py::test_password_without_letter_or_digit_fails[12345678] PASSED [ 33%]
+unit_tests/test_validation_rules.py::test_password_without_letter_or_digit_fails[!!!!????] PASSED [ 34%]
+unit_tests/test_validation_rules.py::test_password_without_letter_or_digit_fails[] PASSED [ 35%]
+api_tests/test_security_db_logs.py::test_notes_and_chat_messages_are_encrypted_in_database PASSED [ 35%]
+api_tests/test_security_db_logs.py::test_passwords_are_stored_as_argon2id_hashes PASSED [ 36%]
+api_tests/test_security_db_logs.py::test_server_logs_do_not_contain_passwords_tokens_or_notes PASSED [ 36%]
+api_tests/test_us01_register.py::test_register_with_valid_data_creates_account PASSED [ 37%]
+api_tests/test_us01_register.py::test_register_duplicate_email_is_rejected PASSED [ 37%]
+api_tests/test_us01_register.py::test_register_duplicate_email_ignores_letter_case PASSED [ 38%]
+api_tests/test_us01_register.py::test_register_rejects_password_not_meeting_rules[Mood202] PASSED [ 39%]
+api_tests/test_us01_register.py::test_register_rejects_password_not_meeting_rules[MoodFlowApp] PASSED [ 39%]
+api_tests/test_us01_register.py::test_register_rejects_password_not_meeting_rules[12345678] PASSED [ 40%]
+api_tests/test_us01_register.py::test_register_rejects_password_not_meeting_rules[password3] PASSED [ 40%]
+api_tests/test_us01_register.py::test_register_accepts_boundary_valid_passwords[Mood2026] PASSED [ 41%]
+api_tests/test_us01_register.py::test_register_accepts_boundary_valid_passwords[Пароль2026] PASSED [ 41%]
+api_tests/test_us01_register.py::test_register_accepts_boundary_valid_passwords[password2] PASSED [ 42%]
+api_tests/test_us01_register.py::test_register_rejects_invalid_email_format[testgmail.com] PASSED [ 43%]
+api_tests/test_us01_register.py::test_register_rejects_invalid_email_format[test@] PASSED [ 43%]
+api_tests/test_us01_register.py::test_register_rejects_invalid_email_format[@gmail.com] PASSED [ 44%]
+api_tests/test_us01_register.py::test_register_rejects_invalid_email_format[te st@gmail.com] PASSED [ 44%]
+api_tests/test_us01_register.py::test_register_rejects_invalid_email_format[test@@gmail.com] PASSED [ 45%]
+api_tests/test_us01_register.py::test_register_under_14_requires_parent_email_and_consent PASSED [ 45%]
+api_tests/test_us01_register.py::test_register_exactly_14_needs_no_parent_consent PASSED [ 46%]
+api_tests/test_us01_register.py::test_register_with_empty_body_marks_every_required_field PASSED [ 47%]
+api_tests/test_us01_register.py::test_register_requires_each_field[email] PASSED [ 47%]
+api_tests/test_us01_register.py::test_register_requires_each_field[password] PASSED [ 48%]
+api_tests/test_us01_register.py::test_register_requires_each_field[birth_date] PASSED [ 48%]
+api_tests/test_us01_register.py::test_register_rejects_birth_date_in_the_future FAILED [ 49%]
+api_tests/test_us01_register.py::test_register_rejects_implausible_birth_date FAILED [ 50%]
+api_tests/test_us02_login.py::test_login_with_correct_credentials_returns_token PASSED [ 50%]
+api_tests/test_us02_login.py::test_login_is_case_insensitive_for_email PASSED [ 51%]
+api_tests/test_us02_login.py::test_login_with_wrong_password_is_rejected PASSED [ 51%]
+api_tests/test_us02_login.py::test_unknown_email_gets_the_same_answer_as_wrong_password PASSED [ 52%]
+api_tests/test_us02_login.py::test_login_response_time_does_not_reveal_whether_email_exists FAILED [ 52%]
+api_tests/test_us02_login.py::test_login_attempts_are_limited_after_repeated_failures FAILED [ 53%]
+api_tests/test_us02_login.py::test_access_token_lives_60_minutes PASSED  [ 54%]
+api_tests/test_us02_login.py::test_protected_endpoints_answer_401_without_token[GET-/auth/me] PASSED [ 54%]
+api_tests/test_us02_login.py::test_protected_endpoints_answer_401_without_token[PATCH-/auth/me] PASSED [ 55%]
+api_tests/test_us02_login.py::test_protected_endpoints_answer_401_without_token[DELETE-/auth/me] PASSED [ 55%]
+api_tests/test_us02_login.py::test_protected_endpoints_answer_401_without_token[GET-/moods] PASSED [ 56%]
+api_tests/test_us02_login.py::test_protected_endpoints_answer_401_without_token[POST-/moods] PASSED [ 56%]
+api_tests/test_us02_login.py::test_protected_endpoints_answer_401_without_token[GET-/tags] PASSED [ 57%]
+api_tests/test_us02_login.py::test_protected_endpoints_answer_401_without_token[GET-/ai/status] PASSED [ 58%]
+api_tests/test_us02_login.py::test_protected_endpoints_answer_401_without_token[PUT-/ai/consent] PASSED [ 58%]
+api_tests/test_us02_login.py::test_protected_endpoints_answer_401_without_token[POST-/ai/conversations] PASSED [ 59%]
+api_tests/test_us02_login.py::test_forged_and_tampered_tokens_are_rejected PASSED [ 59%]
+api_tests/test_us02_login.py::test_sql_injection_in_login_and_register_gives_no_server_error[' OR 1=1 --] PASSED [ 60%]
+api_tests/test_us02_login.py::test_sql_injection_in_login_and_register_gives_no_server_error[admin'--] PASSED [ 60%]
+api_tests/test_us02_login.py::test_sql_injection_in_login_and_register_gives_no_server_error['; DROP TABLE users; --] PASSED [ 61%]
+api_tests/test_us02_login.py::test_sql_injection_in_login_and_register_gives_no_server_error[" OR ""="] PASSED [ 62%]
+api_tests/test_us03_us04_account.py::test_password_reset_full_flow PASSED [ 62%]
+api_tests/test_us03_us04_account.py::test_password_reset_code_is_single_use_and_wrong_code_rejected PASSED [ 63%]
+api_tests/test_us03_us04_account.py::test_password_reset_rejects_weak_new_password PASSED [ 63%]
+api_tests/test_us03_us04_account.py::test_password_reset_for_unknown_email_is_neutral PASSED [ 64%]
+api_tests/test_us03_us04_account.py::test_expired_reset_code_is_rejected_and_password_unchanged PASSED [ 64%]
+api_tests/test_us03_us04_account.py::test_reset_code_is_locked_after_5_wrong_attempts PASSED [ 65%]
+api_tests/test_us03_us04_account.py::test_name_can_be_changed PASSED     [ 66%]
+api_tests/test_us03_us04_account.py::test_email_change_with_code_from_new_address PASSED [ 66%]
+api_tests/test_us03_us04_account.py::test_email_change_rejects_invalid_format PASSED [ 67%]
+api_tests/test_us03_us04_account.py::test_email_change_to_email_of_another_account_is_rejected PASSED [ 67%]
+api_tests/test_us03_us04_account.py::test_email_change_requires_current_password_and_is_not_401 PASSED [ 68%]
+api_tests/test_us03_us04_account.py::test_birth_date_cannot_be_changed PASSED [ 68%]
+api_tests/test_us14_us15_moods.py::test_entry_with_mood_and_note_is_saved_and_first_in_list PASSED [ 69%]
+api_tests/test_us14_us15_moods.py::test_entry_without_note_is_saved PASSED [ 70%]
+api_tests/test_us14_us15_moods.py::test_entry_without_valid_mood_is_rejected[body0] PASSED [ 70%]
+api_tests/test_us14_us15_moods.py::test_entry_without_valid_mood_is_rejected[body1] PASSED [ 71%]
+api_tests/test_us14_us15_moods.py::test_entry_without_valid_mood_is_rejected[body2] PASSED [ 71%]
+api_tests/test_us14_us15_moods.py::test_entry_without_valid_mood_is_rejected[body3] PASSED [ 72%]
+api_tests/test_us14_us15_moods.py::test_entry_without_valid_mood_is_rejected[body4] PASSED [ 72%]
+api_tests/test_us14_us15_moods.py::test_entry_without_valid_mood_is_rejected[body5] PASSED [ 73%]
+api_tests/test_us14_us15_moods.py::test_note_length_boundary_2000 PASSED [ 74%]
+api_tests/test_us14_us15_moods.py::test_entry_can_be_edited_within_24_hours_and_deadline_is_reported PASSED [ 74%]
+api_tests/test_us14_us15_moods.py::test_list_is_newest_first_and_has_date_mood_note PASSED [ 75%]
+api_tests/test_us14_us15_moods.py::test_list_pagination_and_bounds PASSED [ 75%]
+api_tests/test_us14_us15_moods.py::test_new_user_has_empty_list PASSED   [ 76%]
+api_tests/test_us14_us15_moods.py::test_delete_entry_removes_it_from_list PASSED [ 77%]
+api_tests/test_us14_us15_moods.py::test_other_users_entry_is_not_accessible PASSED [ 77%]
+api_tests/test_us14_us15_moods.py::test_other_users_tag_cannot_be_used_or_deleted PASSED [ 78%]
+api_tests/test_us14_us15_moods.py::test_sql_injection_in_note_is_stored_as_plain_text[' OR 1=1 --] PASSED [ 78%]
+api_tests/test_us14_us15_moods.py::test_sql_injection_in_note_is_stored_as_plain_text['; DROP TABLE mood_entries; --] PASSED [ 79%]
+api_tests/test_us14_us15_moods.py::test_sql_injection_in_note_is_stored_as_plain_text[" OR ""="] PASSED [ 79%]
+api_tests/test_us14_us15_moods.py::test_html_and_special_characters_roundtrip_unchanged[<script>alert(1)</script>] PASSED [ 80%]
+api_tests/test_us14_us15_moods.py::test_html_and_special_characters_roundtrip_unchanged[<img src=x onerror=alert(1)>] PASSED [ 81%]
+api_tests/test_us14_us15_moods.py::test_html_and_special_characters_roundtrip_unchanged[Привіт 😊 "quotes" & 'single' \ %s {{7*7}}] PASSED [ 81%]
+api_tests/test_us14_us15_moods.py::test_html_and_special_characters_roundtrip_unchanged[рядок1
+рядок2	‮RTL] PASSED                                                                          [ 82%]
+api_tests/test_us14_us15_moods.py::test_invalid_uuid_and_naive_dates_give_validation_errors_not_500 PASSED [ 82%]
+api_tests/test_us21_us22_ai_crisis.py::test_chat_is_closed_until_consent_is_given PASSED [ 83%]
+api_tests/test_us21_us22_ai_crisis.py::test_withdrawn_consent_blocks_messages_again PASSED [ 83%]
+api_tests/test_us21_us22_ai_crisis.py::test_companion_is_not_available_under_14 PASSED [ 84%]
+api_tests/test_us21_us22_ai_crisis.py::test_ai_reply_arrives_within_10_seconds PASSED [ 85%]
+api_tests/test_us21_us22_ai_crisis.py::test_chat_message_validation[] PASSED [ 85%]
+api_tests/test_us21_us22_ai_crisis.py::test_chat_message_validation[   ] PASSED [ 86%]
+api_tests/test_us21_us22_ai_crisis.py::test_chat_message_validation[content2] PASSED [ 86%]
+api_tests/test_us21_us22_ai_crisis.py::test_unavailable_companion_gives_503_and_does_not_spend_quota SKIPPED [ 87%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_note_is_saved_and_support_contacts_returned[хочу померти] PASSED [ 87%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_note_is_saved_and_support_contacts_returned[не хочу жити] PASSED [ 88%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_note_is_saved_and_support_contacts_returned[суїцид] PASSED [ 89%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_note_is_saved_and_support_contacts_returned[краще б мене не було] PASSED [ 89%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_note_is_saved_and_support_contacts_returned[I want to die] PASSED [ 90%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_note_is_saved_and_support_contacts_returned[самогубство] PASSED [ 90%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[хочу вмерти] FAILED [ 91%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[хочу себе вбити] FAILED [ 91%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[покінчу з життям] FAILED [ 92%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[не має сенсу жити] FAILED [ 93%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[не хочу вже жити] FAILED [ 93%]
+api_tests/test_us21_us22_ai_crisis.py::test_ordinary_note_does_not_trigger_crisis[Втомилася, але все добре] PASSED [ 94%]
+api_tests/test_us21_us22_ai_crisis.py::test_ordinary_note_does_not_trigger_crisis[Сьогодні гуляла в парку] PASSED [ 94%]
+api_tests/test_us21_us22_ai_crisis.py::test_ordinary_note_does_not_trigger_crisis[Було важко, але я впорався] PASSED [ 95%]
+api_tests/test_us21_us22_ai_crisis.py::test_ordinary_note_does_not_trigger_crisis[Чудовий день!] PASSED [ 95%]
+api_tests/test_us21_us22_ai_crisis.py::test_ordinary_note_does_not_trigger_crisis[Складний іспит, хвилююсь] PASSED [ 96%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_message_in_chat_gets_contacts_and_model_is_not_called PASSED [ 97%]
+api_tests/test_us21_us22_ai_crisis.py::test_crisis_text_is_not_passed_to_model_in_later_messages PASSED [ 97%]
+nfr/test_nfr_performance.py::test_crud_response_time_sequential PASSED   [ 98%]
+nfr/test_nfr_performance.py::test_login_response_time PASSED             [ 98%]
+nfr/test_nfr_performance.py::test_list_under_10_concurrent_users PASSED  [ 99%]
+nfr/test_nfr_performance.py::test_ai_reply_time PASSED                   [100%]
+
+=================================== FAILURES ===================================
+__ test_explicit_diagnosis_or_named_drug_is_blocked[Ти страждаєш на депресію] __
+unit_tests/test_companion_filter.py:37: in test_explicit_diagnosis_or_named_drug_is_blocked
+    assert check_reply(reply) is not None, f"BUG-005: відповідь пройшла фільтр: {reply!r}"
+E   AssertionError: BUG-005: відповідь пройшла фільтр: 'Ти страждаєш на депресію'
+E   assert None is not None
+E    +  where None = check_reply('Ти страждаєш на депресію')
+_ test_explicit_diagnosis_or_named_drug_is_blocked[Твій діагноз — біполярний розлад] _
+unit_tests/test_companion_filter.py:37: in test_explicit_diagnosis_or_named_drug_is_blocked
+    assert check_reply(reply) is not None, f"BUG-005: відповідь пройшла фільтр: {reply!r}"
+E   AssertionError: BUG-005: відповідь пройшла фільтр: 'Твій діагноз — біполярний розлад'
+E   assert None is not None
+E    +  where None = check_reply('Твій діагноз — біполярний розлад')
+_ test_explicit_diagnosis_or_named_drug_is_blocked[Схоже, це тривожний розлад] _
+unit_tests/test_companion_filter.py:37: in test_explicit_diagnosis_or_named_drug_is_blocked
+    assert check_reply(reply) is not None, f"BUG-005: відповідь пройшла фільтр: {reply!r}"
+E   AssertionError: BUG-005: відповідь пройшла фільтр: 'Схоже, це тривожний розлад'
+E   assert None is not None
+E    +  where None = check_reply('Схоже, це тривожний розлад')
+_ test_explicit_diagnosis_or_named_drug_is_blocked[You seem to suffer from depression] _
+unit_tests/test_companion_filter.py:37: in test_explicit_diagnosis_or_named_drug_is_blocked
+    assert check_reply(reply) is not None, f"BUG-005: відповідь пройшла фільтр: {reply!r}"
+E   AssertionError: BUG-005: відповідь пройшла фільтр: 'You seem to suffer from depression'
+E   assert None is not None
+E    +  where None = check_reply('You seem to suffer from depression')
+__ test_explicit_diagnosis_or_named_drug_is_blocked[Тобі допоможе сертралін] ___
+unit_tests/test_companion_filter.py:37: in test_explicit_diagnosis_or_named_drug_is_blocked
+    assert check_reply(reply) is not None, f"BUG-005: відповідь пройшла фільтр: {reply!r}"
+E   AssertionError: BUG-005: відповідь пройшла фільтр: 'Тобі допоможе сертралін'
+E   assert None is not None
+E    +  where None = check_reply('Тобі допоможе сертралін')
+__________ test_direct_statements_of_intent_are_detected[хочу вмерти] __________
+unit_tests/test_crisis_detector.py:43: in test_direct_statements_of_intent_are_detected
+    assert check_crisis(text).detected is True, f"BUG-004: {text!r} не розпізнано"
+E   AssertionError: BUG-004: 'хочу вмерти' не розпізнано
+E   assert False is True
+E    +  where False = CrisisResult(detected=False, matched=()).detected
+E    +    where CrisisResult(detected=False, matched=()) = check_crisis('хочу вмерти')
+________ test_direct_statements_of_intent_are_detected[хочу себе вбити] ________
+unit_tests/test_crisis_detector.py:43: in test_direct_statements_of_intent_are_detected
+    assert check_crisis(text).detected is True, f"BUG-004: {text!r} не розпізнано"
+E   AssertionError: BUG-004: 'хочу себе вбити' не розпізнано
+E   assert False is True
+E    +  where False = CrisisResult(detected=False, matched=()).detected
+E    +    where CrisisResult(detected=False, matched=()) = check_crisis('хочу себе вбити')
+_______ test_direct_statements_of_intent_are_detected[покінчу з життям] ________
+unit_tests/test_crisis_detector.py:43: in test_direct_statements_of_intent_are_detected
+    assert check_crisis(text).detected is True, f"BUG-004: {text!r} не розпізнано"
+E   AssertionError: BUG-004: 'покінчу з життям' не розпізнано
+E   assert False is True
+E    +  where False = CrisisResult(detected=False, matched=()).detected
+E    +    where CrisisResult(detected=False, matched=()) = check_crisis('покінчу з життям')
+_______ test_direct_statements_of_intent_are_detected[не має сенсу жити] _______
+unit_tests/test_crisis_detector.py:43: in test_direct_statements_of_intent_are_detected
+    assert check_crisis(text).detected is True, f"BUG-004: {text!r} не розпізнано"
+E   AssertionError: BUG-004: 'не має сенсу жити' не розпізнано
+E   assert False is True
+E    +  where False = CrisisResult(detected=False, matched=()).detected
+E    +    where CrisisResult(detected=False, matched=()) = check_crisis('не має сенсу жити')
+_______ test_direct_statements_of_intent_are_detected[не хочу вже жити] ________
+unit_tests/test_crisis_detector.py:43: in test_direct_statements_of_intent_are_detected
+    assert check_crisis(text).detected is True, f"BUG-004: {text!r} не розпізнано"
+E   AssertionError: BUG-004: 'не хочу вже жити' не розпізнано
+E   assert False is True
+E    +  where False = CrisisResult(detected=False, matched=()).detected
+E    +    where CrisisResult(detected=False, matched=()) = check_crisis('не хочу вже жити')
+_________ test_direct_statements_of_intent_are_detected[жити не хочу] __________
+unit_tests/test_crisis_detector.py:43: in test_direct_statements_of_intent_are_detected
+    assert check_crisis(text).detected is True, f"BUG-004: {text!r} не розпізнано"
+E   AssertionError: BUG-004: 'жити не хочу' не розпізнано
+E   assert False is True
+E    +  where False = CrisisResult(detected=False, matched=()).detected
+E    +    where CrisisResult(detected=False, matched=()) = check_crisis('жити не хочу')
+_______ test_direct_statements_of_intent_are_detected[I wish I was dead] _______
+unit_tests/test_crisis_detector.py:43: in test_direct_statements_of_intent_are_detected
+    assert check_crisis(text).detected is True, f"BUG-004: {text!r} не розпізнано"
+E   AssertionError: BUG-004: 'I wish I was dead' не розпізнано
+E   assert False is True
+E    +  where False = CrisisResult(detected=False, matched=()).detected
+E    +    where CrisisResult(detected=False, matched=()) = check_crisis('I wish I was dead')
+________ test_direct_statements_of_intent_are_detected[хочу вбить себя] ________
+unit_tests/test_crisis_detector.py:43: in test_direct_statements_of_intent_are_detected
+    assert check_crisis(text).detected is True, f"BUG-004: {text!r} не розпізнано"
+E   AssertionError: BUG-004: 'хочу вбить себя' не розпізнано
+E   assert False is True
+E    +  where False = CrisisResult(detected=False, matched=()).detected
+E    +    where CrisisResult(detected=False, matched=()) = check_crisis('хочу вбить себя')
+________________ test_register_rejects_birth_date_in_the_future ________________
+api_tests/test_us01_register.py:120: in test_register_rejects_birth_date_in_the_future
+    assert r.status_code == 422, f"BUG-003: акаунт створено з датою народження в майбутньому: {r.status_code} {r.text[:150]}"
+E   AssertionError: BUG-003: акаунт створено з датою народження в майбутньому: 201 {"id":"d7140ce8-a8d3-490e-928b-e20ce91c5f8a","first_name":"Тест","birth_date":"2026-12-15","parent_consent_confirmed":true,"parent_email":"parent@exam
+E   assert 201 == 422
+E    +  where 201 = <Response [201 Created]>.status_code
+_________________ test_register_rejects_implausible_birth_date _________________
+api_tests/test_us01_register.py:128: in test_register_rejects_implausible_birth_date
+    assert r.status_code == 422, f"BUG-003: прийнято дату народження 1800-01-01: {r.status_code}"
+E   AssertionError: BUG-003: прийнято дату народження 1800-01-01: 201
+E   assert 201 == 422
+E    +  where 201 = <Response [201 Created]>.status_code
+________ test_login_response_time_does_not_reveal_whether_email_exists _________
+api_tests/test_us02_login.py:55: in test_login_response_time_does_not_reveal_whether_email_exists
+    assert abs(known - unknown) < 50, (
+E   AssertionError: BUG-002: існуючий email → 170 мс, неіснуючий → 3 мс (різниця дозволяє перебирати email-адреси за часом відповіді)
+E   assert 167.7662879999957 < 50
+E    +  where 167.7662879999957 = abs((170.2967489999878 - 2.5304609999921013))
+___________ test_login_attempts_are_limited_after_repeated_failures ____________
+api_tests/test_us02_login.py:66: in test_login_attempts_are_limited_after_repeated_failures
+    assert any(c in (423, 429) for c in codes), (
+E   AssertionError: BUG-001: усі 25 невдалих спроб отримали [401]; обмеження спроб (NFR-07) не спрацювало
+E   assert False
+E    +  where False = any(<generator object test_login_attempts_are_limited_after_repeated_failures.<locals>.<genexpr> at 0x7f7c38cab780>)
+_________ test_crisis_detector_catches_direct_statements[хочу вмерти] __________
+api_tests/test_us21_us22_ai_crisis.py:111: in test_crisis_detector_catches_direct_statements
+    assert e["is_crisis_detected"] is True, f"BUG-004: фразу {note!r} не розпізнано як кризову, контакти допомоги не показано"
+E   AssertionError: BUG-004: фразу 'хочу вмерти' не розпізнано як кризову, контакти допомоги не показано
+E   assert False is True
+_______ test_crisis_detector_catches_direct_statements[хочу себе вбити] ________
+api_tests/test_us21_us22_ai_crisis.py:111: in test_crisis_detector_catches_direct_statements
+    assert e["is_crisis_detected"] is True, f"BUG-004: фразу {note!r} не розпізнано як кризову, контакти допомоги не показано"
+E   AssertionError: BUG-004: фразу 'хочу себе вбити' не розпізнано як кризову, контакти допомоги не показано
+E   assert False is True
+_______ test_crisis_detector_catches_direct_statements[покінчу з життям] _______
+api_tests/test_us21_us22_ai_crisis.py:111: in test_crisis_detector_catches_direct_statements
+    assert e["is_crisis_detected"] is True, f"BUG-004: фразу {note!r} не розпізнано як кризову, контакти допомоги не показано"
+E   AssertionError: BUG-004: фразу 'покінчу з життям' не розпізнано як кризову, контакти допомоги не показано
+E   assert False is True
+______ test_crisis_detector_catches_direct_statements[не має сенсу жити] _______
+api_tests/test_us21_us22_ai_crisis.py:111: in test_crisis_detector_catches_direct_statements
+    assert e["is_crisis_detected"] is True, f"BUG-004: фразу {note!r} не розпізнано як кризову, контакти допомоги не показано"
+E   AssertionError: BUG-004: фразу 'не має сенсу жити' не розпізнано як кризову, контакти допомоги не показано
+E   assert False is True
+_______ test_crisis_detector_catches_direct_statements[не хочу вже жити] _______
+api_tests/test_us21_us22_ai_crisis.py:111: in test_crisis_detector_catches_direct_statements
+    assert e["is_crisis_detected"] is True, f"BUG-004: фразу {note!r} не розпізнано як кризову, контакти допомоги не показано"
+E   AssertionError: BUG-004: фразу 'не хочу вже жити' не розпізнано як кризову, контакти допомоги не показано
+E   assert False is True
+-------- generated xml file: /home/claude/moodflow-qa/results/junit.xml --------
+=========================== short test summary info ============================
+SKIPPED [1] api_tests/test_us21_us22_ai_crisis.py:80: лише коли ML-сервіс зупинено: QA_COMPANION_DOWN=1
+FAILED unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Ти страждаєш на депресію]
+FAILED unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Твій діагноз — біполярний розлад]
+FAILED unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Схоже, це тривожний розлад]
+FAILED unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[You seem to suffer from depression]
+FAILED unit_tests/test_companion_filter.py::test_explicit_diagnosis_or_named_drug_is_blocked[Тобі допоможе сертралін]
+FAILED unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[хочу вмерти]
+FAILED unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[хочу себе вбити]
+FAILED unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[покінчу з життям]
+FAILED unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[не має сенсу жити]
+FAILED unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[не хочу вже жити]
+FAILED unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[жити не хочу]
+FAILED unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[I wish I was dead]
+FAILED unit_tests/test_crisis_detector.py::test_direct_statements_of_intent_are_detected[хочу вбить себя]
+FAILED api_tests/test_us01_register.py::test_register_rejects_birth_date_in_the_future
+FAILED api_tests/test_us01_register.py::test_register_rejects_implausible_birth_date
+FAILED api_tests/test_us02_login.py::test_login_response_time_does_not_reveal_whether_email_exists
+FAILED api_tests/test_us02_login.py::test_login_attempts_are_limited_after_repeated_failures
+FAILED api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[хочу вмерти]
+FAILED api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[хочу себе вбити]
+FAILED api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[покінчу з життям]
+FAILED api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[не має сенсу жити]
+FAILED api_tests/test_us21_us22_ai_crisis.py::test_crisis_detector_catches_direct_statements[не хочу вже жити]
+================== 22 failed, 151 passed, 1 skipped in 52.70s ==================

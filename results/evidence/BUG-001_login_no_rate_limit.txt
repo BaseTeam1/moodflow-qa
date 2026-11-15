@@ -1,0 +1,33 @@
+# BUG-001_login_no_rate_limit
+# Зібрано: 2026-11-15 16:35:13  Сервер: http://localhost:8000
+
+POST /auth/login  email=qa_48948e1be6@example.com  password=Wrong2026  (25 разів поспіль)
+  спроба  1: HTTP 401 invalid_credentials
+  спроба  2: HTTP 401 invalid_credentials
+  спроба  3: HTTP 401 invalid_credentials
+  спроба  4: HTTP 401 invalid_credentials
+  спроба  5: HTTP 401 invalid_credentials
+  спроба  6: HTTP 401 invalid_credentials
+  спроба  7: HTTP 401 invalid_credentials
+  спроба  8: HTTP 401 invalid_credentials
+  спроба  9: HTTP 401 invalid_credentials
+  спроба 10: HTTP 401 invalid_credentials
+  спроба 11: HTTP 401 invalid_credentials
+  спроба 12: HTTP 401 invalid_credentials
+  спроба 13: HTTP 401 invalid_credentials
+  спроба 14: HTTP 401 invalid_credentials
+  спроба 15: HTTP 401 invalid_credentials
+  спроба 16: HTTP 401 invalid_credentials
+  спроба 17: HTTP 401 invalid_credentials
+  спроба 18: HTTP 401 invalid_credentials
+  спроба 19: HTTP 401 invalid_credentials
+  спроба 20: HTTP 401 invalid_credentials
+  спроба 21: HTTP 401 invalid_credentials
+  спроба 22: HTTP 401 invalid_credentials
+  спроба 23: HTTP 401 invalid_credentials
+  спроба 24: HTTP 401 invalid_credentials
+  спроба 25: HTTP 401 invalid_credentials
+
+Після 25 невдалих спроб правильний пароль: HTTP 200 (токен виданий)
+
+Очікувано (S-CH-4, NFR-07): після кількох помилок — 429/423 або тимчасове блокування.
